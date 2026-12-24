@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Alejandro y América, por siempre.">
+  <title>Alejandro y América por siempre</title>
+  <link rel="stylesheet" href="estilos/estilos.css">
+  <style>
+    body.portada-page{min-height:100vh;padding:0;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,#fff7f0,#f7dfe2 55%,#f8e9dc);}
+    .portada{position:relative;isolation:isolate;width:min(100%,1100px);min-height:100vh;padding:35px 22px;display:grid;place-items:center;text-align:center;}
+    .portada-foto{position:absolute;inset:5vh 5vw;z-index:-2;overflow:hidden;border:10px solid #fffaf5;border-radius:8px;box-shadow:0 24px 80px #633a4830;}
+    .portada-foto img{width:100%;height:100%;position:absolute;inset:0;object-fit:contain;object-position:center;background:#4a2934;}
+    .portada-foto:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#29171b55,#2b151b55 38%,#301820b8);}
+    .portada-copy{max-width:760px;padding:clamp(28px,6vw,70px);color:#fff;}
+    .portada-copy small{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:#ffebe8;}
+    .portada-copy h1{margin:18px 0;font:500 clamp(42px,8vw,84px)/1.05 var(--serif);text-shadow:0 3px 24px #27131a77;}
+    .portada-copy h1 i{color:#ffd4da;font-weight:500;}
+    .portada-copy p{max-width:520px;margin:0 auto 25px;font:italic clamp(16px,2.4vw,21px)/1.7 var(--serif);color:#fff7f2;}
+    .portada-link{display:inline-block;padding:13px 24px;border:1px solid #fff9;border-radius:30px;color:#fff;background:#6e304b99;backdrop-filter:blur(8px);font-size:12px;letter-spacing:1px;transition:transform .2s,background .2s;}
+    .portada-link:hover{transform:translateY(-2px);background:#6e304be0;}
+    .adorno{position:absolute;z-index:-1;pointer-events:none;opacity:0;animation:flotar 9s ease-in-out infinite;filter:drop-shadow(0 4px 8px #70435533);}
+    .adorno:nth-of-type(1){left:8%;top:13%;font-size:32px;animation-delay:-2s}.adorno:nth-of-type(2){right:9%;top:19%;font-size:25px;animation-delay:-5s}.adorno:nth-of-type(3){left:13%;bottom:15%;font-size:26px;animation-delay:-6s}.adorno:nth-of-type(4){right:12%;bottom:12%;font-size:34px;animation-delay:-3s}.adorno:nth-of-type(5){left:26%;top:8%;font-size:20px;animation-delay:-4s}.adorno:nth-of-type(6){right:27%;bottom:8%;font-size:23px;animation-delay:-1s}
+    @keyframes flotar{0%,100%{opacity:.25;transform:translateY(10px) rotate(-8deg)}50%{opacity:.9;transform:translateY(-24px) rotate(12deg)}}
+    @media(max-width:600px){.portada{padding:20px 12px}.portada-foto{inset:12px;border-width:6px}.portada-copy{padding:28px 18px}.portada-copy small{letter-spacing:2px;font-size:9px}.adorno:nth-of-type(1){left:4%}.adorno:nth-of-type(2){right:4%}}
+    @media(prefers-reduced-motion:reduce){.adorno{animation:none;opacity:.6}}
+  </style>
+</head>
+<body class="portada-page">
+  <main class="portada">
+    <span class="adorno" aria-hidden="true">🌸</span><span class="adorno" aria-hidden="true">♡</span>
+    <span class="adorno" aria-hidden="true">🌷</span><span class="adorno" aria-hidden="true">♥</span>
+    <span class="adorno" aria-hidden="true">🌼</span><span class="adorno" aria-hidden="true">♡</span>
+    <figure class="portada-foto"><img src="img/portada.png" alt="Fotografía de Alejandro y América"></figure>
+    <section class="portada-copy">
+      <small>Una historia hecha para durar</small>
+      <h1>Alejandro y América <i>por siempre</i></h1>
+      <p>Que nunca nos falten motivos para elegirnos, flores para celebrar y amor para compartir cada día.</p>
+      <a class="portada-link" href="components/index.html">Entrar a nuestra historia&nbsp; ♡</a>
+    </section>
+  </main>
+  <audio id="cancion-portada" loop autoplay preload="auto" aria-hidden="true" data-volumen="0.8">
+    <source src="musica/si%20nos%20dejan.mpeg" type="audio/mpeg">
+  </audio>
+  <script>
+    const cancionPortada = document.getElementById('cancion-portada');
+    cancionPortada.volume = Number(cancionPortada.dataset.volumen);
+    function iniciarCancionPortada() {
+      cancionPortada.play().then(() => {
+        document.removeEventListener('pointerdown', iniciarCancionPortada);
+        document.removeEventListener('keydown', iniciarCancionPortada);
+      }).catch(() => {});
+    }
+    iniciarCancionPortada();
+    document.addEventListener('pointerdown', iniciarCancionPortada);
+    document.addEventListener('keydown', iniciarCancionPortada);
+  </script>
+</body>
+</html>

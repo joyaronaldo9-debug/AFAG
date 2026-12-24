@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Un álbum de recuerdos, viajes y palabras para celebrar el amor.">
+  <title>Siempre nosotros | Alejandro y América</title>
+  <link rel="stylesheet" href="../estilos/estilos.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../index.html"><span class="brand-mark">♡</span> Alejandro &amp; América</a>
+    <nav aria-label="Navegación principal">
+      <a href="../index.html">Inicio</a>
+      <a href="momentos.html">Nuestros momentos</a>
+      <a href="viajes.html">Sueños y viajes</a>
+      <a href="carta.html">Una carta</a>
+          </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">UN PEQUEÑO UNIVERSO PARA DOS</p>
+        <h1>Una vida entera <i>para elegirnos.</i></h1>
+        <p class="lead">Alejandro y América: una historia hecha de complicidad, viajes, abrazos y canciones que guardan lo que las palabras no alcanzan a decir.</p>
+        <a class="button" href="momentos.html">Descubrir nuestra historia <span>↗</span></a>
+        <p class="note">♡ Hecho con todo mi cariño</p>
+      </div>
+      <figure class="cover">
+        <img src="../img/img1.png" alt="Alejandro y América juntos">
+        <figcaption>Nuestro lugar favorito: estar juntos</figcaption>
+      </figure>
+    </section>
+
+    <section class="intro">
+      <p class="eyebrow">NUESTRO PEQUEÑO ÁLBUM</p>
+      <h2>Hay historias que merecen <i>guardarse cerquita.</i></h2>
+      <p>Esta es la nuestra: hecha de momentos sencillos, aventuras compartidas y mucho amor.</p>
+    </section>
+
+    <section class="feature-grid">
+      <a class="feature-card" href="momentos.html">
+        <span class="feature-number">01 / RECUERDOS</span>
+        <h3>Lo que vivimos</h3>
+        <p>Instantes que siempre nos hacen sonreír.</p>
+        <span class="feature-arrow">Explorar recuerdos →</span>
+      </a>
+      <a class="feature-card feature-rose" href="viajes.html">
+        <span class="feature-number">02 / AVENTURAS</span>
+        <h3>Lo que soñamos</h3>
+        <p>Un mapa lleno de lugares por descubrir juntos.</p>
+        <span class="feature-arrow">Ver destinos →</span>
+      </a>
+      <a class="feature-card feature-sand" href="carta.html">
+        <span class="feature-number">03 / PARA TI</span>
+        <h3>Unas palabras</h3>
+        <p>Porque a veces el corazón también escribe.</p>
+        <span class="feature-arrow">Leer la carta →</span>
+      </a>
+    </section>
+
+  </main>
+
+  <audio id="cancion" data-cancion loop preload="metadata" aria-hidden="true">
+    <source src="../musica/loco%20alejandro%20fenandez.mpeg" type="audio/mpeg">
+  </audio>
+  <script>
+    const cancion = document.getElementById('cancion');
+
+    function iniciarCancion() {
+      cancion.play().then(() => {
+        document.removeEventListener('pointerdown', iniciarCancion);
+        document.removeEventListener('keydown', iniciarCancion);
+      }).catch(() => {
+        // El navegador puede exigir una interacción antes de permitir audio.
+      });
+    }
+
+    iniciarCancion();
+    document.addEventListener('pointerdown', iniciarCancion);
+    document.addEventListener('keydown', iniciarCancion);
+  </script>
+
+  <footer>Con amor, en cada página <span>♡</span></footer>
+</body>
+</html>
